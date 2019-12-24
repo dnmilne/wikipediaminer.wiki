@@ -1,6 +1,6 @@
 This tutorial demonstrates how to measure semantic relatedness between articles. 
 
-##What we are aiming for
+## What we are aiming for
 
 If you followed the [[Command-line Thesaurus|A command-line thesaurus]] tutorial to the end, you will have produced a class that looks up terms in Wikipedia, and provides details about the concepts (or Wikipedia articles) these terms refer to. 
 
@@ -13,7 +13,7 @@ There are a few problems with this approach.
 
 In this code example, we will look at some other sources of related topics, and we will use semantic relatedness measures to prioritise relations so we only show the strongest ones.
 
-##Semantic Relatedness Measures
+## Semantic Relatedness Measures
 
 First, a little background on [semantic relatedness measures](http://en.wikipedia.org/wiki/Semantic_similarity). 
 
@@ -34,7 +34,7 @@ These numbers don't express any solid facts, but they are helpful none-the-less.
 
 In this code example, we are going to use them to filter out weak relations so we only show the strongest to the user.
 
-##Casting a wider net for relations
+## Casting a wider net for relations
 
 Create a new class `ComparingWikisaurus`, which extends our original Wikisaurus
 
@@ -109,7 +109,7 @@ Then override the `displayRelatedTopics` method to call this rather than just us
 
 Running the code at this point should hammer home the importance of prioritizing relations: Kiwi now has hundreds of related topics, but we can only expect users to wade through the top 20 or so. 
 
-##The article comparer
+## The article comparer
 
 The [ArticleComparer](../../doc/org/wikipedia/miner/comparison/ArticleComparer.html) is the class responsible for generating semantic relatedness measures between articles. We need to set one up when we first construct the Wikisaurus, so change the class members and constructor to:
 
@@ -128,7 +128,7 @@ In most cases we recommend not using machine learning, and using only the `pageL
 
 All of these options can be set by editing the [[Wikipedia configuration|Configuring a single Wikipedia instance]], or by adding more arguments to the `ArticleComparer` constructor call. 
 
-##Using the article comparer
+## Using the article comparer
 
 Now lets use the comparer. Create a new method `sortTopics`, which uses the article comparer to sort a list of articles by how strongly they relate to a query article.
 
@@ -170,7 +170,7 @@ You'll need to add the `DecimalFormat _df` as a class member:
     DecimalFormat _df = new DecimalFormat("#0%") ;
 ```
 
-##That's it (or is it?)
+## That's it (or is it?)
 
 You should be able to run the Wikisaurus again, and get much better lists of related topics.
 
