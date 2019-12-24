@@ -1,6 +1,6 @@
 This code example demonstrates how to create and use a [text processor](../../doc/org/wikipedia/miner/util/text/TextProcessor.html), for resolving conflation issues like CasE vAriaTions, âćçëňŧș, and plural(s). 
 
-##What we are aiming for: 
+## What we are aiming for: 
 
 If you followed the [[Command-line Thesaurus|A command-line thesaurus]] tutorial to the end, you will have produced a class that looks up terms in Wikipedia, and provides details about the concepts (or Wikipedia articles) these terms refer to. 
 
@@ -25,7 +25,7 @@ So without capitalization *metallica* is matched only to the *Green-head ant*, o
 
 In this exercise, we are going to improve our 'thesarus' by making the search function use stemming, case- and accent-folding.
 
-##Create a text processor
+## Create a text processor
 
 Create a new class `TextFolder` (not an ideal name), which extends [TextProcessor](../../doc/org/wikipedia/miner/util/text/TextProcessor.html). 
 
@@ -84,7 +84,7 @@ public class TextFolder extends TextProcessor{
 
 Done! For extra credit, write a main method that lets you type in text and see the processed output
 
-##Applying the text processor at index time
+## Applying the text processor at index time
 
 The text processor must be applied at both index time and query time. By *index time*, I mean that we need the labels stored in the database need to be processed, and any conflicts merged. In the case of our example above *Metallica* and *metallica* need to become one single label. 
 
@@ -110,7 +110,7 @@ The arguments to `prepareTextProcessor` are, in order:
 > This creates a new copy of the label database, named after the text processor's class name. You can maintain many different text processors at once, as long as they have different names. 
 
 
-##Applying the text processor at query time
+## Applying the text processor at query time
 
 Now we just need to make the 'thesaurus' use our new TextFolder. One way to accomplish this would be to modify the call that creates each label. In the `run` method, this line
 
