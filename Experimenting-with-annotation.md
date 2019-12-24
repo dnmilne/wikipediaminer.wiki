@@ -1,6 +1,6 @@
 This code example demonstrates how to train and evaluate classifiers for document annotation.
 
-##What we are aiming for
+## What we are aiming for
 
 If you followed the [[Command-line Annotator|A command-line document annotator]] example, you would have produced a class that automatically augments snippets of text with links to the Wikipedia topics they discuss. 
 
@@ -10,7 +10,7 @@ The performance of these classifiers depends on how closely this training data m
 
 This page will demonstrate a robust way to gather appropriate training data, experiment with different classification algorithms, and measure their performance.
 
-##Class setup
+## Class setup
 
 Lets set up a class called `AnnotationWorkbench` with four main stages: 
 
@@ -158,7 +158,7 @@ The main function takes as arguments:
 
 It constructs the workbench with the data directory and a Wikipedia instance in which important databases ( *linksInNoSentences* and *label*) have been cached to memory. It then enters a loop asking the user what they want to do.
 
-##Gather article sets
+## Gather article sets
 
 Lets fill in the method for gathering suitable training articles. 
 
@@ -190,7 +190,7 @@ The [ArticleSetBuilder](../../doc/org/wikipedia/miner/util/ArticleSetBuilder.htm
 
 You can try running the code at this point and selecting the first option. The end result should be three csv files containing the ids of suitable articles for training and testing.
 
-##Create ARFF files (woof!)
+## Create ARFF files (woof!)
 
 The next step produces [ARFF Files](http://weka.wikispaces.com/ARFF+%28stable+version%29) that can be loaded into Weka. These files expand on the training articles, turning each article id into a large list of positive and negative instances (senses that should or should not be chosen by the disambiguator; topics that should or should not be chosen by the linkDetector), and all of the features available for distinguishing between them. 
 
@@ -215,7 +215,7 @@ Running the code and selecting option 2 will generate two ARFF files (one for di
 
 WEKA provides a nice environment called the [Explorer](http://www.slideshare.net/dataminingtools/weka-the-explorer) for loading up these files and experimenting with different filters and classifiers. It is a good idea to use this to quickly run some rough experiments and come up with classifiers that work well for each of the two tasks.
 
-##Create classification models
+## Create classification models
 
 Having tested some classifiers in WEKA, the next step is to build models for them using the entire training set:
 
@@ -256,7 +256,7 @@ Running the code and selecting option 3 will produce two `.model` files, one for
 
 Before each model is created, you will be prompted for a *Disambiguation classifier config* and a *Detection classifier config*. These are the strings found at the top of the *Classify* tab of Weka's explorer, which describe the classifier you constructed and how you configured it. If you didn't bother playing around with Weka, you can just press ENTER to use the default classifier configuration.
 
-##Evaluate the classifiers
+## Evaluate the classifiers
 
 The final step (finally!) is to run these classifiers over the training data, to see how well they perform on documents they have never seen before. 
 
@@ -285,7 +285,7 @@ The final step (finally!) is to run these classifiers over the training data, to
 
 Running the code and selecting option 4 will produce [precision, recall and f-measure](http://en.wikipedia.org/wiki/Precision_and_recall) scores for both the disambiguator and detector. Your milage may vary, but you are doing well if you get >95% f-measure for disambiguation and >75% f-measure for detection. 
 
-###That's it (or is it?) 
+### That's it (or is it?) 
 
 * Try modifying the [[Command-line Annotator|A command-line document annotator]] to use these models, so you can see how they work first-hand.
 * Try creating an `evaluateWithDefaultModels` method that uses the models packaged in the toolkit. Do your new models perform better for the kinds of documents you want to process?
